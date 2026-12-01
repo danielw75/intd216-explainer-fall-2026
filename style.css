@@ -1,0 +1,258 @@
+/* The Explainer · course hub page
+   Colours
+     #151515  night (page)
+     #D8CBB2  paper (text, title bar)
+     #E8743B  ember (links)
+     #8A7F70  ash (frames, muted text)
+     #4F7A5A  pine (used in the ASCII landscape)
+   Type
+     VT323 for everything, Six Caps for the big title only.
+     Sizes: 22px text, 26px title bar, 18px small. */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 32px 16px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #151515;
+  color: #D8CBB2;
+  font-family: "VT323", "Courier New", monospace;
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+a {
+  color: #E8743B;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: #D8CBB2;
+}
+
+a:focus-visible {
+  outline: 2px solid #D8CBB2;
+  outline-offset: 2px;
+}
+
+/* The window: one double-line frame, split in two columns. */
+.window {
+  width: 100%;
+  max-width: 1040px;
+  min-height: 620px;
+  display: grid;
+  grid-template-columns: 11fr 9fr;
+  border: 6px double #8A7F70;
+}
+
+/* Left column */
+.panel {
+  padding: 0 0 32px 0;
+}
+
+.titlebar {
+  display: flex;
+  align-items: stretch;
+  background: #D8CBB2;
+  color: #151515;
+}
+
+.titlebar .box {
+  padding: 2px 12px 0 12px;
+  border-right: 2px solid #151515;
+  font-size: 26px;
+}
+
+h1 {
+  margin: 0;
+  padding: 4px 16px 2px 16px;
+  font-size: 26px;
+  font-weight: normal;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.overview {
+  margin: 0;
+  padding: 24px 24px 24px 24px;
+  border-bottom: 6px double #8A7F70;
+}
+
+h2 {
+  margin: 24px 24px 8px 24px;
+  font-size: 22px;
+  font-weight: normal;
+  color: #8A7F70;
+}
+
+.students {
+  margin: 0;
+  padding: 0 16px 0 16px; /* 16 + the 8px inside each row lines the dots up with the heading */
+  list-style: none;
+}
+
+.students li {
+  break-inside: avoid; /* keeps a student's row together when the list is in two columns */
+  border-bottom: 1px dashed #3A332C;
+}
+
+/* The whole row is the link. */
+.students a {
+  display: grid;
+  grid-template-columns: 13ch 1fr;
+  gap: 0 16px;
+  padding: 4px 8px 4px 8px;
+  color: #D8CBB2;
+  text-decoration: none;
+}
+
+.students .name {
+  white-space: nowrap;
+}
+
+.students .title {
+  color: #E8743B;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.students .name::before,
+.students .title::before {
+  content: "•";
+  display: inline-block; /* keeps the dot out of the underline */
+  width: 1.6ch;
+  color: #8A7F70;
+}
+
+/* Rollover: the row fills with paper colour and the text turns dark. */
+.students a:hover,
+.students a:focus-visible {
+  background: #D8CBB2;
+  color: #151515;
+  outline: none;
+}
+
+.students a:hover .title,
+.students a:focus-visible .title,
+.students a:hover ::before,
+.students a:focus-visible ::before {
+  color: #151515;
+}
+
+/* Right column: the masthead over the ASCII landscape */
+.masthead {
+  position: relative;
+  overflow: hidden;
+  border-left: 6px double #8A7F70;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 96px 16px 32px 16px;
+  text-align: center;
+}
+
+#ascii {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hero,
+.meta {
+  position: relative; /* sits above the canvas */
+  margin: 0;
+}
+
+.hero {
+  font-family: "Six Caps", "Arial Narrow", sans-serif;
+  text-transform: uppercase;
+  line-height: 0.85;
+  color: #D8CBB2;
+}
+
+.hero .the {
+  display: block;
+  font-size: 45px;
+  line-height: 1;
+  letter-spacing: 3px;
+  padding: 0 0 12px 0;
+}
+
+.hero .word {
+  display: block;
+  font-size: 196px;
+  letter-spacing: 2px;
+}
+
+.meta {
+  margin: 24px 0 0 0;
+  padding: 0 8px 0 8px;
+  background: #151515;
+  font-size: 26px;
+  letter-spacing: 2px;
+}
+
+footer {
+  width: 100%;
+  max-width: 1040px;
+  color: #8A7F70;
+  font-size: 18px;
+}
+
+footer p {
+  margin: 8px 0 0 0;
+}
+
+/* Large screens: wider window, student list in two columns. */
+@media (min-width: 1200px) {
+  .window,
+  footer {
+    max-width: 1280px;
+  }
+  .window {
+    grid-template-columns: 3fr 2fr;
+  }
+  .students {
+    columns: 2;
+    column-gap: 32px;
+  }
+}
+
+/* Phones and narrow windows: masthead on top, list below. */
+@media (max-width: 760px) {
+  body {
+    padding: 8px 8px 16px 8px;
+    justify-content: flex-start;
+  }
+  .window {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+  .masthead {
+    order: -1;
+    min-height: 440px;
+    padding-top: 48px;
+    border-left: none;
+    border-bottom: 6px double #8A7F70;
+  }
+  .hero .word {
+    font-size: 150px;
+  }
+  .students a {
+    grid-template-columns: 1fr;
+  }
+  .students .title {
+    padding-left: 16px;
+  }
+}

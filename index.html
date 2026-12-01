@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Explainer · INTD-216 · Fall 2026</title>
+  <meta name="description" content="Student explainer pages from INTD-216 UX Sketch, Prototype, Test 1 at Emily Carr University, Fall 2026.">
+
+  <!-- Fonts: VT323 for text, Six Caps for the title only.
+       The second link uses &text= so Google sends only the letters in "THEXPLAINR" (a few KB). -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Six+Caps&text=THEXPLAINR&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="window">
+
+    <!-- LEFT COLUMN -->
+    <main class="panel">
+
+      <header class="titlebar">
+        <span class="box" aria-hidden="true">■</span>
+        <h1>The Explainer</h1>
+      </header>
+
+      <p class="overview">
+        The Explainer is the final project of INTD-216. Each student designed and
+        hand-coded a one-page website that explains the device they built with a
+        partner in The Remix, our physical computing project. The pages are written
+        for someone who lives and works far from fast internet, like a fire lookout,
+        a remote researcher or a lighthouse keeper. So every page is designed to be
+        light. Each one stays under 1&nbsp;MB, uses a few images and works over a
+        slow connection. They're written in plain HTML and CSS and published on
+        GitHub Pages.
+      </p>
+
+      <h2>Student pages</h2>
+
+      <!-- STUDENT LIST: one <li> per student. Paste a new list here to update. -->
+      <ul class="students">
+        <li><a href="#"><span class="name">Mike A.</span> <span class="title">Project title</span></a></li>
+        <li><a href="#"><span class="name">Sungeun C.</span> <span class="title">Project title</span></a></li>
+        <li><a href="#"><span class="name">Hazel C.</span> <span class="title">Project title</span></a></li>
+        <li><a href="#"><span class="name">Hisey C.</span> <span class="title">Project title</span></a></li>
+        <li><a href="#"><span class="name">Ryan C.</span> <span class="title">Project title</span></a></li>
+        <li><a href="#"><span class="name">Roy C.</span> <span class="title">Project title</span></a></li>
+        <li><a href="#"><span class="name">Lenny H.</span> <span class="title">Project title</span></a></li>
+        <li><a href="#"><span class="name">Arina H.</span> <span class="title">Project title</span></a></li>
+        <li><a href="#"><span class="name">Tate K.</span> <span class="title">Project title</span></a></li>
+        <li><a href="#"><span class="name">Addisyn K.</span> <span class="title">Project title</span></a></li>
+        <li><a href="#"><span class="name">Natalie K.</span> <span class="title">Project title</span></a></li>
+        <li><a href="#"><span class="name">Jarrah L.</span> <span class="title">Project title</span></a></li>
+        <li><a href="#"><span class="name">Yi-chen L.</span> <span class="title">Project title</span></a></li>
+        <li><a href="#"><span class="name">Matías M.</span> <span class="title">Project title</span></a></li>
+        <li><a href="#"><span class="name">Lanya Q.</span> <span class="title">Project title</span></a></li>
+        <li><a href="#"><span class="name">Angel W.</span> <span class="title">Project title</span></a></li>
+        <li><a href="#"><span class="name">Leo X.</span> <span class="title">Project title</span></a></li>
+        <li><a href="#"><span class="name">Xiwen X.</span> <span class="title">Project title</span></a></li>
+        <li><a href="#"><span class="name">Chloe Z.</span> <span class="title">Project title</span></a></li>
+        <li><a href="#"><span class="name">Lina Z.</span> <span class="title">Project title</span></a></li>
+        <li><a href="#"><span class="name">Mena Z.</span> <span class="title">Project title</span></a></li>
+        <li><a href="#"><span class="name">Emily Z.</span> <span class="title">Project title</span></a></li>
+        <li><a href="#"><span class="name">Yinuo Z.</span> <span class="title">Project title</span></a></li>
+      </ul>
+      <!-- END STUDENT LIST -->
+
+    </main>
+
+    <!-- RIGHT COLUMN -->
+    <aside class="masthead">
+      <canvas id="ascii" aria-hidden="true"></canvas>
+      <p class="hero" aria-hidden="true"><span class="the">The</span> <span class="word">Explainer</span></p>
+      <p class="meta">INTD-216 | Fall 2026</p>
+    </aside>
+
+  </div>
+
+  <footer>
+    <p>Emily Carr University of Art + Design · <a href="https://github.com/danielw75/intd216-explainer-fall-2026">Source on GitHub</a></p>
+  </footer>
+
+
+  <!-- ASCII LANDSCAPE
+       Ridges, drifting fog and a lookout tower drawn with text characters.
+       Only decoration: the page works the same without it.
+       Runs at 8 frames a second, pauses when the tab is hidden,
+       and draws one still frame if the visitor prefers reduced motion. -->
+  <script>
+  (function () {
+    var canvas = document.getElementById('ascii');
+    var ctx = canvas.getContext('2d');
+    var FONT = 16;               // character size in px
+    var CW, CH, cols, rows, ridges, tower;
+    var colours = {
+      star:  '#A89C88',
+      far:   '#486955',
+      mid:   '#5F9470',
+      near:  '#8DBA6A',
+      fog:   '#5C544B',
+      tower: '#D8CBB2',
+      lamp:  '#E8743B'
+    };
+
+    // Small deterministic noise, so the landscape is the same on every visit.
+    function hash(x, y) {
+      var h = Math.sin(x * 127.1 + y * 311.7) * 43758.5453;
+      return h - Math.floor(h);
+    }
+    function noise(x, y) {
+      var xi = Math.floor(x), yi = Math.floor(y);
+      var xf = x - xi, yf = y - yi;
+      var u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf);
+      var a = hash(xi, yi), b = hash(xi + 1, yi);
+      var c = hash(xi, yi + 1), d = hash(xi + 1, yi + 1);
+      return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v;
+    }
+    function fbm(x, y) {
+      return noise(x, y) * 0.6 + noise(x * 2, y * 2) * 0.3 + noise(x * 4, y * 4) * 0.1;
+    }
+
+    function setup() {
+      var r = canvas.parentNode.getBoundingClientRect();
+      var dpr = window.devicePixelRatio || 1;
+      canvas.width = r.width * dpr;
+      canvas.height = r.height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.font = FONT + 'px VT323, monospace';
+      ctx.textBaseline = 'top';
+      CW = ctx.measureText('M').width;
+      CH = FONT;
+      cols = Math.ceil(r.width / CW);
+      rows = Math.ceil(r.height / CH);
+
+      // The land starts below the "INTD-216 | Fall 2026" line, so text stays clear.
+      var meta = document.querySelector('.meta');
+      var top = Math.ceil((meta.offsetTop + meta.offsetHeight) / CH) + 4;
+      var land = Math.max(rows - top, 6);
+
+      // Three ridge lines, far to near: the row where each ridge starts, per column.
+      ridges = [0.35, 0.6, 0.85].map(function (base, i) {
+        var line = [];
+        for (var x = 0; x < cols; x++) {
+          var n = fbm(x * (0.05 + i * 0.03), i * 10);
+          line.push(Math.floor(top + land * base - n * land * (0.35 - i * 0.08)));
+        }
+        return line;
+      });
+
+      // The tower sits on the highest point of the middle ridge, in the right third.
+      var best = Math.floor(cols * 0.66);
+      for (var x = best; x < cols - 4; x++) if (ridges[1][x] < ridges[1][best]) best = x;
+      tower = { x: best - 1, y: ridges[1][best] - 3 };
+    }
+
+    function draw(t) {
+      if (!tower) return;   // not set up yet (fonts still loading)
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (var y = 0; y < rows; y++) {
+        for (var x = 0; x < cols; x++) {
+          var ch = '', col = '';
+          if (y >= ridges[2][x]) {
+            ch = '^A^/\\^'[Math.floor(hash(x, y) * 6)]; col = colours.near;
+          } else if (y >= ridges[1][x]) {
+            ch = ' .:^'[Math.floor(hash(x, y) * 4)]; col = colours.mid;
+          } else if (y >= ridges[0][x]) {
+            ch = hash(x, y) > 0.7 ? ':' : (hash(y, x) > 0.5 ? '.' : ' '); col = colours.far;
+          } else if (hash(x, y) > 0.985) {
+            // Stars twinkle slowly.
+            ch = noise(x, t * 0.3 + y) > 0.5 ? '+' : '.'; col = colours.star;
+          }
+          // Fog drifts sideways across the valleys.
+          var f = noise(x * 0.12 - t * 0.25, y * 0.35);
+          if (y > ridges[0][x] - 2 && f > 0.70) { ch = f > 0.78 ? '-' : '.'; col = colours.fog; }
+          if (ch) { ctx.fillStyle = col; ctx.fillText(ch, x * CW, y * CH); }
+        }
+      }
+      // Lookout tower, with a lamp that blinks.
+      var art = [' _n_ ', ' |' + (Math.floor(t) % 2 ? '#' : ' ') + '| ', ' /|\\ '];
+      for (var i = 0; i < art.length; i++) {
+        for (var j = 0; j < art[i].length; j++) {
+          var c = art[i][j];
+          if (c === ' ') continue;
+          ctx.clearRect(tower.x * CW + j * CW, (tower.y + i) * CH, CW, CH);
+          ctx.fillStyle = c === '#' ? colours.lamp : colours.tower;
+          ctx.fillText(c, (tower.x + j) * CW, (tower.y + i) * CH);
+        }
+      }
+    }
+
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var start = performance.now(), last = 0;
+    function loop(now) {
+      if (now - last > 125) { draw((now - start) / 1000); last = now; }
+      if (!document.hidden) requestAnimationFrame(loop);
+    }
+    function go() {
+      setup();
+      if (still) draw(0); else requestAnimationFrame(loop);
+    }
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden && !still) requestAnimationFrame(loop);
+    });
+    window.addEventListener('resize', function () { setup(); draw((performance.now() - start) / 1000); });
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(go);
+  })();
+  </script>
+
+</body>
+</html>
