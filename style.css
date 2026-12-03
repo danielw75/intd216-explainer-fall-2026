@@ -150,20 +150,6 @@ h2 {
   color: #151515;
 }
 
-/* Missing submissions: the rollover turns dark orange-red instead. */
-.students a.missing:hover,
-.students a.missing:focus-visible {
-  background: #A8361A;
-  color: #F4EDE1;
-}
-
-.students a.missing:hover .title,
-.students a.missing:focus-visible .title,
-.students a.missing:hover ::before,
-.students a.missing:focus-visible ::before {
-  color: #F4EDE1;
-}
-
 /* Right column: the masthead over the ASCII landscape */
 .masthead {
   position: relative;
